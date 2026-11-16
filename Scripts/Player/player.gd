@@ -74,3 +74,9 @@ func _on_respawn_completed() -> void:
 # Direct callback for RespawnComponent if called directly
 func on_respawn() -> void:
 	_on_respawn_completed()
+
+func replenish_dash() -> void:
+	if ability_manager and ability_manager.abilities.has("dash"):
+		var dash := ability_manager.abilities["dash"] as DashAbility
+		if dash:
+			dash.replenish_dash()

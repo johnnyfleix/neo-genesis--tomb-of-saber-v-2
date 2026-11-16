@@ -38,3 +38,16 @@ func camera_shake(delta: float) -> void:
 		)
 	else:
 		camera.offset = Vector2.ZERO
+
+
+## Ignore this for now
+func _input(event: InputEvent) -> void:
+	
+	if event.is_action_pressed("enter"):
+		var tween := create_tween()
+		tween.tween_property(camera, "zoom", Vector2(0.4, 0.4), 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+		#camera.zoom = Vector2(0.2, 0.2)
+	if event.is_action_released("enter"):
+		var tween := create_tween()
+		tween.tween_property(camera, "zoom", Vector2(0.69, 0.69), 0.7).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+		#camera.zoom = Vector2(0.69, 0.69)

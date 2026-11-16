@@ -41,7 +41,7 @@ func physics_update(delta: float) -> void:
 	if Input.is_action_just_pressed("dash"):
 		state_machine.transition_to(&"DashState")
 	
-	if input.float_input() and player.velocity.y > 0.0:
+	if Input.is_action_just_pressed("float") and player.velocity.y > 0.0:
 	# Transition to glide state when falling and float key is held
 		if player.ability_manager and player.ability_manager.is_ability_ready("glide"):
 			state_machine.transition_to(&"GlideState")

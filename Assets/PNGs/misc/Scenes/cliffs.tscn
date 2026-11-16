@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b7pvslg8xx1st"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fopq5"]
+size = Vector2(350, 20)
+
+[node name="Cliffs" type="Node2D" unique_id=429543107]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1400149309]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1645106915]
+shape = SubResource("RectangleShape2D_fopq5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=169758165]
+position = Vector2(1100, 0)
+shape = SubResource("RectangleShape2D_fopq5")

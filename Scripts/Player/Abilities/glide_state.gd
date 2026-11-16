@@ -13,6 +13,9 @@ func enter() -> void:
 		# If locked or missing, immediately return to AirState
 		state_machine.transition_to(&"AirState")
 
+	if player.animation_component:
+		player.animation_component.handle_glide_animation()
+
 func exit() -> void:
 	print("EXIT GLIDE STATE")
 	if glide_ability:
@@ -32,6 +35,10 @@ func physics_update(delta: float) -> void:
 	# 2. Exit glide if button released or jump pressed
 	if not is_holding_float or input.get_jump_input():
 		state_machine.transition_to(&"AirState")
+		return
+
+	if Input.is_action_just_pressed("dash"):
+		state_machine.transition_to(&"DashState")
 		return
 
 	# 3. Handle horizontal movement with custom glide speed override

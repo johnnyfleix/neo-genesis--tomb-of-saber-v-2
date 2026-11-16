@@ -78,17 +78,27 @@ func handle_land_animation(has_landed: bool) -> void:
 		sprite.play("stock_land")
 		is_landing = true
 
-func handle_float_animation(anim_name: String = "stock_fall") -> void:
-	# Temporarily clear is_dead so sprite.play() isn't blocked
-	is_dead = false
-	is_landing = false
+func handle_glide_animation() -> void:
+	if not is_dead:
+		is_landing = false
+		if sprite.sprite_frames and sprite.sprite_frames.has_animation("stock_glide"):
+			sprite.play("stock_glide")
+		else:
+			sprite.play("stock_fall")
 
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation(anim_name):
-		sprite.play(anim_name)
+func handle_dash_animation() -> void:
+	if not is_dead:
+		is_landing = false
+		if sprite.sprite_frames and sprite.sprite_frames.has_animation("stock_dash"):
+			sprite.play("stock_dash")
+		else:
+			sprite.play("stock_fall")
 
-	elif sprite:
-		# Fallback to default fall pose if custom name doesn't exist
-		sprite.play("stock_fall")
+func handle_dash_end_animation(is_grounded: bool) -> void:
+	if is_grounded:
+		handle_land_animation(true)
+	else:
+		handle_fall_animation(true)
 
 func reset_animation_state() -> void:
 	is_dead = false

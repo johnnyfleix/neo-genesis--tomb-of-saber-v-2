@@ -7,6 +7,7 @@ func _physics_process(_delta: float) -> void:
     if player and Input.is_action_just_pressed("jump"):
         player.jump_component.jump(player)
         player.velocity.y -= 90
+        player.replenish_dash()
 
 
 func _on_body_entered(body: Node2D) -> void:
