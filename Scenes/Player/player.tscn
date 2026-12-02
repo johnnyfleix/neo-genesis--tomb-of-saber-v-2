@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bcbobuygi3xck" path="res://Assets/PNGs/Player/Land_Spritesheet.png" id="3_xpcdj"]
 [ext_resource type="Texture2D" uid="uid://cria2dfykslml" path="res://Assets/PNGs/Player/jump_spritesheet_scaled.png" id="4_74mp2"]
 [ext_resource type="Texture2D" uid="uid://bwls25ckqqwt7" path="res://Assets/PNGs/Player/Stop_Spritesheet.png" id="4_mtuoh"]
-[ext_resource type="Texture2D" uid="uid://bq0gn133n2vwe" path="res://Assets/PNGs/Player/ball-green-s.png" id="5_2aanf"]
 [ext_resource type="PackedScene" uid="uid://h0pylugmf3be" path="res://Scenes/Components/advanced_jump_component.tscn" id="6_jhyir"]
 [ext_resource type="PackedScene" uid="uid://bg1w2ckorqylj" path="res://Scenes/Components/input_component.tscn" id="7_74mp2"]
 [ext_resource type="PackedScene" uid="uid://ckdd5d0k36hu3" path="res://Scenes/Components/animation_Component.tscn" id="8_oikmp"]
@@ -25,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://diukfcotkfms5" path="res://Scenes/UI/MenuComponents/game_over_hud.tscn" id="18_h8ma5"]
 [ext_resource type="PackedScene" uid="uid://cauqps8fuquc7" path="res://Scenes/Components/attack_component.tscn" id="19_ur3l4"]
 [ext_resource type="Script" uid="uid://bihi6qbrrtxbr" path="res://Scripts/Player/States/StateMachine.gd" id="22_eksi1"]
+[ext_resource type="PackedScene" uid="uid://ddqkbk1cl04da" path="res://Scenes/Components/AfterimageComponent.tscn" id="23_ogmfp"]
 [ext_resource type="Script" uid="uid://cxvj821cjbiwt" path="res://Scripts/Player/States/IdleState.gd" id="23_ur3l4"]
 [ext_resource type="Script" uid="uid://boj0txl1xcmut" path="res://Scripts/Player/States/RunState.gd" id="24_2ahak"]
 [ext_resource type="Script" uid="uid://b8g0e4ix15yhb" path="res://Scripts/Player/States/StopState.gd" id="25_rukb4"]
@@ -45,12 +45,12 @@ colors = PackedColorArray(0.21176471, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_m6ahd"]
 gradient = SubResource("Gradient_m6ahd")
 
-[sub_resource type="Curve" id="Curve_ogmfp"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_m6ahd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_2aanf"]
-curve = SubResource("Curve_ogmfp")
+curve = SubResource("Curve_m6ahd")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m6ahd"]
 particle_flag_disable_z = true
@@ -82,10 +82,6 @@ region = Rect2(384, 0, 128, 128)
 [sub_resource type="AtlasTexture" id="AtlasTexture_orwty"]
 atlas = ExtResource("1_uvnfx")
 region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fn4qh"]
-atlas = ExtResource("5_2aanf")
-region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ei4d7"]
 atlas = ExtResource("4_74mp2")
@@ -487,7 +483,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fn4qh")
+"texture": SubResource("AtlasTexture_e167n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snvxi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2ohe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kh7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orwty")
 }],
 "loop": 1,
 "name": &"stock_dash",
@@ -890,8 +898,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_uvnfx"]
 radius = 43.046486
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fopq5"]
-size = Vector2(40, 40)
+[sub_resource type="CircleShape2D" id="CircleShape2D_m6ahd"]
+radius = 43.0
 
 [sub_resource type="Resource" id="Resource_1agin"]
 script = ExtResource("33_1agin")
@@ -924,7 +932,7 @@ state_machine = NodePath("StateMachine")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1317640402]
 emitting = false
-amount = 50
+amount = 30
 texture = ExtResource("2_m6ahd")
 lifetime = 0.3
 process_material = SubResource("ParticleProcessMaterial_m6ahd")
@@ -932,7 +940,8 @@ process_material = SubResource("ParticleProcessMaterial_m6ahd")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2021936385]
 material = SubResource("ShaderMaterial_hnuln")
 sprite_frames = SubResource("SpriteFrames_tugb3")
-animation = &"stock_glide"
+animation = &"stock_crawl"
+frame_progress = 0.16971281
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726931635]
 position = Vector2(-1, 19)
@@ -960,7 +969,7 @@ float_speed = 100.0
 max_hp = 3.0
 
 [node name="KnockbackComponent" parent="Components" unique_id=1120869612 node_paths=PackedStringArray("camera_shake_component") instance=ExtResource("16_klp0v")]
-default_force = Vector2(300, 0)
+default_force = Vector2(700, 0)
 camera_shake_component = NodePath("../CameraShakeComponent")
 shake_duration = 0.1
 
@@ -983,10 +992,14 @@ input_component = NodePath("../InputComponent")
 float_speed = 800.0
 
 [node name="GameOverHud" parent="Components" unique_id=57714075 node_paths=PackedStringArray("death_component", "camera") instance=ExtResource("18_h8ma5")]
+visible = false
 death_component = NodePath("../DeathComponent")
 camera = NodePath("../CameraShakeComponent")
 
 [node name="AttackComponent" parent="Components" unique_id=1853996075 instance=ExtResource("19_ur3l4")]
+
+[node name="AfterimageComponent" parent="Components" unique_id=1092089384 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("23_ogmfp")]
+animated_sprite = NodePath("../../AnimatedSprite2D")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=146175177]
 zoom = Vector2(0.69, 0.69)
@@ -1003,8 +1016,8 @@ knockback = NodePath("../Components/KnockbackComponent")
 animation_component = NodePath("../Components/AnimationComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=913568774]
-position = Vector2(1, 10)
-shape = SubResource("RectangleShape2D_fopq5")
+position = Vector2(-1, 17)
+shape = SubResource("CircleShape2D_m6ahd")
 debug_color = Color(0.99504524, 0.066778585, 3.85046e-07, 0.41960785)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1935216655 node_paths=PackedStringArray("initial_state")]
@@ -1040,12 +1053,14 @@ script = ExtResource("30_2jnj1")
 [node name="AbilityManagerComponent" parent="." unique_id=482745161 node_paths=PackedStringArray("player") instance=ExtResource("29_2ahak")]
 player = NodePath("..")
 
-[node name="DashAbility" parent="AbilityManagerComponent" unique_id=870428353 node_paths=PackedStringArray("particle_trail", "camera") instance=ExtResource("30_rukb4")]
+[node name="DashAbility" parent="AbilityManagerComponent" unique_id=870428353 node_paths=PackedStringArray("afterimage_component", "camera") instance=ExtResource("30_rukb4")]
 script = ExtResource("32_fcwna")
 tap_dash_speed = 1500.0
 tap_duration = 0.2
 hold_dash_speed = 1500.0
-particle_trail = NodePath("../../GPUParticles2D")
+post_dash_deceleration = 2800.0
+momentum_end_threshold = 180.0
+afterimage_component = NodePath("../../Components/AfterimageComponent")
 camera = NodePath("../../Components/CameraShakeComponent")
 data = SubResource("Resource_1agin")
 

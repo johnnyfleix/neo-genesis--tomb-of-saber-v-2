@@ -40,7 +40,9 @@ func apply_knockback(source_position: Vector2, target_position: Vector2, custom_
     if direction == 0:
         direction = 1.0 #default right if properly aligned
 
-    knockback_velocity = Vector2(direction * force_to_apply.x, force_to_apply.y)
+    var horizontal_force: float = abs(force_to_apply.x)
+
+    knockback_velocity = Vector2(direction * horizontal_force, force_to_apply.y)
 
     # Trigger Camera Shake Component
     if camera_shake_component:

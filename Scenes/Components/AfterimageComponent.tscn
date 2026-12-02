@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ddqkbk1cl04da"]
+
+[ext_resource type="Script" uid="uid://bukscqqink5md" path="res://Scripts/Components/afterimage_component.gd" id="1_e2bvq"]
+
+[node name="AfterimageComponent" type="Node" unique_id=1092089384 node_paths=PackedStringArray("spawn_timer")]
+script = ExtResource("1_e2bvq")
+spawn_timer = NodePath("Timer")
+spawn_interval = 0.03
+fade_duration = 0.5
+z_index_offset = -1
+
+[node name="Timer" type="Timer" parent="." unique_id=649400822]

@@ -86,19 +86,19 @@ func handle_glide_animation() -> void:
 		else:
 			sprite.play("stock_fall")
 
-func handle_dash_animation() -> void:
-	if not is_dead:
-		is_landing = false
-		if sprite.sprite_frames and sprite.sprite_frames.has_animation("stock_dash"):
-			sprite.play("stock_dash")
-		else:
-			sprite.play("stock_fall")
-
-func handle_dash_end_animation(is_grounded: bool) -> void:
-	if is_grounded:
-		handle_land_animation(true)
-	else:
-		handle_fall_animation(true)
+#func handle_dash_animation() -> void:
+#	if not is_dead:
+#		is_landing = false
+#		if sprite.sprite_frames and sprite.sprite_frames.has_animation("stock_dash"):
+#			sprite.play("stock_dash")
+#		else:
+#			sprite.play("stock_fall")
+#
+#func handle_dash_end_animation(is_grounded: bool) -> void:
+#	if is_grounded:
+#		handle_land_animation(true)
+#	else:
+#		handle_fall_animation(true)
 
 func reset_animation_state() -> void:
 	is_dead = false
